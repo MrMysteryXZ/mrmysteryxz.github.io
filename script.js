@@ -153,7 +153,7 @@
     };
     requestAnimationFrame(tick);
   };
-  if (!calm.matches && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const rise = $$('.pitch > *, .card, .call');
     rise.forEach(el => {
       el.classList.add('rise');
@@ -163,7 +163,8 @@
       if (!e.isIntersecting) return;
       seen.unobserve(e.target);
       e.target.classList.add('in');
-      if (e.target.dataset.count) count(e.target);
+      if (e.target.dataset.count && !calm.matches) count(e.target);
+      setTimeout(() => e.target.classList.remove('rise', 'in'), 1200); // hover effects take over
     }), { threshold: .05 });
     [...rise, ...$$('[data-count], .meter')].forEach(el => seen.observe(el));
   }
