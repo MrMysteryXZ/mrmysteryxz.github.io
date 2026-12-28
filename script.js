@@ -168,4 +168,11 @@
     }), { threshold: .05 });
     [...rise, ...$$('[data-count], .meter')].forEach(el => seen.observe(el));
   }
+
+  // Blue light behind the hero: rests when out of view, and follows the cards on narrow screens
+  const glow = $('.glow');
+  const place = () => glow.style.setProperty('--deck', `${deck.offsetTop + $('#intro').offsetTop - 70}px`);
+  place();
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe($('#intro'));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => glow.classList.toggle('rest', !e.isIntersecting)).observe(glow);
 }
