@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Puhelintesti</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;padding:16px;background:#F1F2F4;color:#111827;font:16px/1.45 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px}p{margin:0 0 12px}
+dl{margin:0 0 16px;padding:12px 14px;background:#fff;border-radius:14px}
+dt{font-size:13px;color:#465365}dd{margin:0 0 8px;font-weight:700;overflow-wrap:anywhere}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;text-align:center}
+.b{height:96px;margin-bottom:4px;border-radius:12px;overflow:hidden;background:#fff}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.r{transform:rotate(-3deg)}
+.l{background:radial-gradient(closest-side,#254EE8,transparent)}
+.m{background:#254EE8;border-radius:50%;width:32px;height:32px;margin:32px 0;animation:m 1.2s ease-in-out infinite alternate}
+@keyframes m{to{transform:translateX(44px)}}
+</style>
+</head>
+<body>
+<h1>Puhelintesti</h1>
+<p>Ota tästä kuvakaappaus. Mitään ei lähetetä minnekään.</p>
+<dl id="d"></dl>
+<div class="g">
+  <div><div class="b"><img id="a" src="images/jami-ohman.jpg" alt=""></div>1. Kuva</div>
+  <div><div class="b r"><img src="images/jami-ohman.jpg" alt=""></div>2. Vino kuva</div>
+  <div><div class="b l"></div>3. Sininen valo</div>
+  <div><div class="b" style="background:none"><div class="m"></div></div>4. Liikkuuko pallo?</div>
+</div>
+<script>
+(function () {
+  function add(k, v) {
+    var t = document.createElement('dt'), d = document.createElement('dd');
+    t.textContent = k; d.textContent = v;
+    document.getElementById('d').appendChild(t); document.getElementById('d').appendChild(d);
+  }
+  function q(s) { return matchMedia(s).matches; }
+  var ua = navigator.userAgent, c = navigator.connection || {}, img = document.getElementById('a');
+  add('Puhelin pyytää vähemmän liikettä', q('(prefers-reduced-motion: reduce)') ? 'KYLLÄ' : 'ei');
+  add('Datansäästö', c.saveData ? 'KYLLÄ' : 'ei tai ei tiedossa');
+  add('Selain', (ua.match(/(SamsungBrowser|EdgA|OPR|Firefox|Chrome)\/[\d.]+/g) || ['?']).join(', ') + (/; wv\)|LinkedInApp|FBAN|FBAV|Instagram/.test(ua) ? ', sovelluksen sisäinen selain' : ''));
+  add('Näyttö', innerWidth + ' x ' + innerHeight + ', tarkkuus ' + devicePixelRatio);
+  var gpu = '?';
+  try { var g = document.createElement('canvas').getContext('webgl'), e = g.getExtension('WEBGL_debug_renderer_info'); gpu = g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); } catch (x) {}
+  add('Grafiikkapiiri', gpu);
+  setTimeout(function () { add('Valokuva', img.naturalWidth ? 'latautui, ' + img.naturalWidth + ' px' : 'EI LATAUTUNUT'); }, 2500);
+})();
+</script>
+</body>
+</html>
