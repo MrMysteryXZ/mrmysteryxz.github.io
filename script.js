@@ -146,6 +146,7 @@
   // Entrance and count-up, once each
   const count = el => {
     const end = +el.dataset.count, suffix = el.dataset.suffix || '', start = performance.now();
+    Object.assign(el.style, { display: 'inline-block', minWidth: el.offsetWidth + 'px', textAlign: 'right' }); // keeps the line still while the figures change
     const tick = now => {
       const p = Math.min(1, Math.max(0, (now - start) / 900));
       el.textContent = Math.round(end * (1 - (1 - p) ** 3)) + (p === 1 ? suffix : '');
